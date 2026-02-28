@@ -1,0 +1,662 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  color: #111827;
+  background:
+    radial-gradient(circle at top left, #f9fafb, #e5e7eb 40%, #d4d4d8 70%),
+    linear-gradient(120deg, #e5e7eb, #f9fafb);
+}
+
+body {
+  display: flex;
+}
+
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  gap: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 4px;
+}
+
+.brand__title {
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-size: 18px;
+}
+
+.brand__subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.08s ease;
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.2);
+  color: #111827;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 6px 18px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.38);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+}
+
+.btn--ghost:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.2);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.panel__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4b5563;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.muted {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.element-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.element-chip {
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  padding: 4px 11px 4px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(243, 244, 246, 0.8);
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.08s ease, box-shadow 0.18s ease, color 0.18s ease;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.element-chip[aria-selected="true"] {
+  background: #111827;
+  color: #f9fafb;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.4);
+}
+
+.element-chip--all {
+  margin-left: auto;
+  padding-inline: 10px;
+}
+
+.element-chip__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.element-chip__dot--metal {
+  background: linear-gradient(135deg, #f3f4f6, #d4d4d8);
+}
+
+.element-chip__dot--wood {
+  background: linear-gradient(135deg, #bbf7d0, #4ade80);
+}
+
+.element-chip__dot--water {
+  background: linear-gradient(135deg, #bfdbfe, #3b82f6);
+}
+
+.element-chip__dot--fire {
+  background: linear-gradient(135deg, #fed7aa, #f97316);
+}
+
+.element-chip__dot--earth {
+  background: linear-gradient(135deg, #facc15, #a16207);
+}
+
+.bead-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 4px 2px 2px;
+}
+
+.bead {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 11px;
+  cursor: grab;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.35);
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, opacity 0.1s ease;
+}
+
+.bead:active {
+  cursor: grabbing;
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+}
+
+.bead__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.45),
+    inset 0 16px 26px rgba(255, 255, 255, 0.3);
+  background-size: 210% 210%;
+  background-position: 30% 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.bead__inner::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px 18px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.55), transparent 70%);
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+
+.bead__inner::after {
+  content: "";
+  position: absolute;
+  inset: 19px 9px 5px 17px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 0 100%, rgba(255, 255, 255, 0.5), transparent 55%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+
+.bead[data-element="wood"] .bead__inner {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0.5) 13%, transparent 40%),
+    radial-gradient(circle at 22% 80%, rgba(21, 128, 61, 0.5) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #e5f9f0 0, #34d399 32%, #15803d 70%, #052e16 100%);
+}
+
+.bead[data-element="fire"] .bead__inner {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.55) 15%, transparent 42%),
+    radial-gradient(circle at 74% 78%, rgba(251, 113, 133, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #ffe8dd 0, #fb923c 30%, #ea580c 66%, #7c2d12 100%);
+}
+
+.bead[data-element="water"] .bead__inner {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.6) 15%, transparent 42%),
+    radial-gradient(circle at 72% 84%, rgba(56, 189, 248, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 54%, #e0f2ff 0, #60a5fa 32%, #2563eb 66%, #0f172a 100%);
+}
+
+.bead[data-element="metal"] .bead__inner {
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.99) 0, rgba(255, 255, 255, 0.7) 13%, transparent 40%),
+    radial-gradient(circle at 72% 80%, rgba(148, 163, 184, 0.6) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #f9fafb 0, #e5e7eb 30%, #9ca3af 60%, #111827 100%);
+}
+
+.bead[data-element="earth"] .bead__inner {
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.6) 14%, transparent 40%),
+    radial-gradient(circle at 74% 82%, rgba(250, 204, 21, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 54%, #fff6cf 0, #fde047 32%, #eab308 66%, #713f12 100%);
+}
+
+.bead__label {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 9px;
+  color: #9ca3af;
+}
+
+.bead--hidden {
+  display: none;
+}
+
+.bead--selected {
+  box-shadow:
+    0 0 0 2px rgba(15, 23, 42, 0.7),
+    0 10px 20px rgba(15, 23, 42, 0.4);
+}
+
+.bead--ghost {
+  pointer-events: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tray-wrap {
+  width: min(440px, 70vw);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tray {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.6) 55%, transparent 70%),
+    radial-gradient(circle at 70% 82%, rgba(148, 163, 184, 0.18), transparent 64%),
+    radial-gradient(circle at 50% 50%, #f5f5f4, #e5e7eb 55%, #d4d4d4 100%);
+  box-shadow:
+    0 28px 46px rgba(15, 23, 42, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.28),
+    inset 0 0 0 0.8px rgba(255, 255, 255, 0.8),
+    inset 0 0 60px rgba(15, 23, 42, 0.2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tray__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(31, 41, 55, 0.3);
+  pointer-events: none;
+}
+
+.tray__slots {
+  position: relative;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgba(209, 213, 219, 0.8),
+    inset 0 0 0 6px rgba(243, 244, 246, 0.85);
+}
+
+.tray__slots::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.5px rgba(148, 163, 184, 0.55),
+    inset 0 0 12px rgba(148, 163, 184, 0.28);
+}
+
+.tray-slot {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.1s ease, background 0.15s ease, opacity 0.12s ease;
+}
+
+.tray-slot::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: inherit;
+  border: 1px solid rgba(209, 213, 219, 0.8);
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9), rgba(243, 244, 246, 0.3));
+  opacity: 0.7;
+}
+
+.tray-slot--active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.tray-slot--active::before {
+  opacity: 0;
+}
+
+.tray-slot__index {
+  font-size: 10px;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.tray-slot__bead {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.32);
+}
+
+.tray-slot__bead-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.4),
+    inset 0 14px 20px rgba(255, 255, 255, 0.22);
+  background-size: 180% 180%;
+  background-position: 35% 0;
+}
+
+.tray-slot__bead[data-element="wood"] .tray-slot__bead-inner {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0.5) 13%, transparent 40%),
+    radial-gradient(circle at 22% 80%, rgba(21, 128, 61, 0.5) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #e5f9f0 0, #34d399 32%, #15803d 70%, #052e16 100%);
+}
+
+.tray-slot__bead[data-element="fire"] .tray-slot__bead-inner {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.55) 15%, transparent 42%),
+    radial-gradient(circle at 74% 78%, rgba(251, 113, 133, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #ffe8dd 0, #fb923c 30%, #ea580c 66%, #7c2d12 100%);
+}
+
+.tray-slot__bead[data-element="water"] .tray-slot__bead-inner {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.6) 15%, transparent 42%),
+    radial-gradient(circle at 72% 84%, rgba(56, 189, 248, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 54%, #e0f2ff 0, #60a5fa 32%, #2563eb 66%, #0f172a 100%);
+}
+
+.tray-slot__bead[data-element="metal"] .tray-slot__bead-inner {
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.99) 0, rgba(255, 255, 255, 0.7) 13%, transparent 40%),
+    radial-gradient(circle at 72% 80%, rgba(148, 163, 184, 0.6) 0, transparent 60%),
+    radial-gradient(circle at 50% 52%, #f9fafb 0, #e5e7eb 30%, #9ca3af 60%, #111827 100%);
+}
+
+.tray-slot__bead[data-element="earth"] .tray-slot__bead-inner {
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.98) 0, rgba(255, 255, 255, 0.6) 14%, transparent 40%),
+    radial-gradient(circle at 74% 82%, rgba(250, 204, 21, 0.55) 0, transparent 60%),
+    radial-gradient(circle at 50% 54%, #fff6cf 0, #fde047 32%, #eab308 66%, #713f12 100%);
+}
+
+/* 每一颗珠子使用本地贴图纹理（仓库 + 托盘） */
+
+/* 木 · 绿檀 */
+.bead[data-id="m1"] .bead__inner,
+.tray-slot__bead[data-id="m1"] .tray-slot__bead-inner {
+  background-image: url("./textures/m1-lvtan.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 木 · 绿松石 */
+.bead[data-id="m2"] .bead__inner,
+.tray-slot__bead[data-id="m2"] .tray-slot__bead-inner {
+  background-image: url("./textures/m2-lvsongshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 木 · 葡萄石 */
+.bead[data-id="m3"] .bead__inner,
+.tray-slot__bead[data-id="m3"] .tray-slot__bead-inner {
+  background-image: url("./textures/m3-putaoshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 火 · 南红 */
+.bead[data-id="f1"] .bead__inner,
+.tray-slot__bead[data-id="f1"] .tray-slot__bead-inner {
+  background-image: url("./textures/f1-nanhong.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 火 · 红玛瑙 */
+.bead[data-id="f2"] .bead__inner,
+.tray-slot__bead[data-id="f2"] .tray-slot__bead-inner {
+  background-image: url("./textures/f2-hongmanao.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 火 · 草莓晶 */
+.bead[data-id="f3"] .bead__inner,
+.tray-slot__bead[data-id="f3"] .tray-slot__bead-inner {
+  background-image: url("./textures/f3-caomeijing.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 水 · 海蓝宝 */
+.bead[data-id="w1"] .bead__inner,
+.tray-slot__bead[data-id="w1"] .tray-slot__bead-inner {
+  background-image: url("./textures/w1-hailanbao.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 水 · 黑曜石 */
+.bead[data-id="w2"] .bead__inner,
+.tray-slot__bead[data-id="w2"] .tray-slot__bead-inner {
+  background-image: url("./textures/w2-heiyaoshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 水 · 蓝晶石 */
+.bead[data-id="w3"] .bead__inner,
+.tray-slot__bead[data-id="w3"] .tray-slot__bead-inner {
+  background-image: url("./textures/w3-lanjingshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 金 · 白水晶 */
+.bead[data-id="j1"] .bead__inner,
+.tray-slot__bead[data-id="j1"] .tray-slot__bead-inner {
+  background-image: url("./textures/j1-baishuijing.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 金 · 黄水晶 */
+.bead[data-id="j2"] .bead__inner,
+.tray-slot__bead[data-id="j2"] .tray-slot__bead-inner {
+  background-image: url("./textures/j2-huangshuijing.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 金 · 钛晶 */
+.bead[data-id="j3"] .bead__inner,
+.tray-slot__bead[data-id="j3"] .tray-slot__bead-inner {
+  background-image: url("./textures/j3-taijing.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 土 · 金太阳石 */
+.bead[data-id="t1"] .bead__inner,
+.tray-slot__bead[data-id="t1"] .tray-slot__bead-inner {
+  background-image: url("./textures/t1-jintaiyangshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 土 · 虎眼石 */
+.bead[data-id="t2"] .bead__inner,
+.tray-slot__bead[data-id="t2"] .tray-slot__bead-inner {
+  background-image: url("./textures/t2-huyanshi.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 土 · 黄铁矿 */
+.bead[data-id="t3"] .bead__inner,
+.tray-slot__bead[data-id="t3"] .tray-slot__bead-inner {
+  background-image: url("./textures/t3-huangtiekuang.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tray-slot__bead-label {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: rgba(55, 65, 81, 0.8);
+}
+
+.hint {
+  margin-top: 6px;
+}
+
+.tooltip {
+  position: fixed;
+  max-width: 260px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.94);
+  color: #e5e7eb;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 30;
+}
+
+.tooltip[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tooltip__title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.tooltip__desc {
+  font-size: 11px;
+  color: #e5e7eb;
+}
+
+@media (max-width: 880px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .stage {
+    order: -1;
+  }
+
+  .tray-wrap {
+    width: min(380px, 78vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

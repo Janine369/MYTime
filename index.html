@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MY手串 · 禅意五行手串 DIY</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">MY手串</div>
+          <div class="brand__subtitle">禅意五行手串 DIY 平台（原型）</div>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="btnClear" class="btn btn--ghost" type="button">一键清除</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="side">
+          <section class="panel">
+            <div class="panel__title">五行筛选</div>
+            <div id="elementBar" class="element-bar" role="tablist" aria-label="五行筛选">
+              <button class="element-chip" data-element="metal" role="tab" aria-selected="false" type="button">
+                <span class="element-chip__dot element-chip__dot--metal"></span>
+                金
+              </button>
+              <button class="element-chip" data-element="wood" role="tab" aria-selected="false" type="button">
+                <span class="element-chip__dot element-chip__dot--wood"></span>
+                木
+              </button>
+              <button class="element-chip" data-element="water" role="tab" aria-selected="false" type="button">
+                <span class="element-chip__dot element-chip__dot--water"></span>
+                水
+              </button>
+              <button class="element-chip" data-element="fire" role="tab" aria-selected="false" type="button">
+                <span class="element-chip__dot element-chip__dot--fire"></span>
+                火
+              </button>
+              <button class="element-chip" data-element="earth" role="tab" aria-selected="false" type="button">
+                <span class="element-chip__dot element-chip__dot--earth"></span>
+                土
+              </button>
+              <button class="element-chip element-chip--all" data-element="all" role="tab" aria-selected="true" type="button">
+                全部
+              </button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__title">珠子仓库 <span id="beadCount" class="muted"></span></div>
+            <div id="beadShelf" class="bead-shelf" aria-label="珠子仓库"></div>
+            <div class="hint muted">
+              拖拽珠子到托盘槽位；长按珠子查看材质寓意；点击托盘上的珠子可放回仓库。
+            </div>
+          </section>
+        </aside>
+
+        <section class="stage" aria-label="手串托盘区域">
+            <div class="tray-wrap">
+              <div class="tray" role="application" aria-label="圆形托盘（18 槽位）">
+                <div id="traySlots" class="tray__slots" aria-label="槽位环形路径"></div>
+              </div>
+            </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="tooltip" class="tooltip" role="dialog" aria-hidden="true">
+      <div class="tooltip__title" id="tooltipTitle"></div>
+      <div class="tooltip__desc" id="tooltipDesc"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
